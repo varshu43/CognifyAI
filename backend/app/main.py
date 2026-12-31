@@ -244,3 +244,64 @@ def image_ask(
         )
 
     return {"answer": answer, "mode": "ai"}
+    
+class DocumentActionRequest(BaseModel):
+    user_id: int
+    document_id: int
+
+
+@app.post("/summary")
+def generate_summary(data: DocumentActionRequest, db: Session = Depends(get_db)):
+    doc = db.query(Document).filter(
+        Document.id == data.document_id,
+        Document.user_id == data.user_id
+    ).first()
+
+    if not doc:
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    prompt = (
+        "Summarize this document clearly. Include an overview, "
+        "important points and conclusion. Use simple language.\n\n"
+        f"Document:\n{doc.content[:18000]}"
+    )
+
+    try:
+        answer = ask_model([{"role": "user", "content": prompt}])
+    except RuntimeError as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+    if not answer:
+        raise HTTPException(status_code=503, detail="AI provider API key is not configured")
+
+    return {"summary": answer}
+
+
+@app.post("/generate-quiz")
+def generate_quiz(data: DocumentActionRequest, db: Session = Depends(get_db)):
+    doc = db.query(Document).filter(
+        Document.id == data.document_id,
+        Document.user_id == data.user_id
+    ).first()
+
+    if not doc:
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    prompt = (
+        "Create 5 multiple-choice quiz questions based only on this document. "
+        "For each question provide 4 options and the correct answer. "
+        "Use this format: Question, A, B, C, D, Answer. "
+        "Keep the language simple.\n\n"
+        f"Document:\n{doc.content[:18000]}"
+    )
+
+    try:
+        answer = ask_model([{"role": "user", "content": prompt}])
+    except RuntimeError as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+    if not answer:
+        raise HTTPException(status_code=503, detail="AI provider API key is not configured")
+
+    return {"quiz": answer}
+
