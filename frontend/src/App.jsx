@@ -16,6 +16,9 @@ import {
 import "./App.css";
 
 export default function App() {
+  const [summary, setSummary] = useState("");
+const [quiz, setQuiz] = useState("");
+const [actionLoading, setActionLoading] = useState(false);
   const [userId, setUserId] = useState(sessionStorage.getItem("user_id"));
   const [page, setPage] = useState(sessionStorage.getItem("user_id") ? "dashboard" : "login");
 const [selectedGame, setSelectedGame] = useState("");
