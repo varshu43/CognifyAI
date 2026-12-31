@@ -1,7 +1,5 @@
-
 import { useEffect, useState } from "react";
 import {
-  import {
   loginUser,
   registerUser,
   uploadDocument,
@@ -14,7 +12,6 @@ import {
   generateQuiz
 } from "./api";
 import "./App.css";
-
 export default function App() {
   const [summary, setSummary] = useState("");
 const [quiz, setQuiz] = useState("");
