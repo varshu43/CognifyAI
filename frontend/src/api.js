@@ -97,3 +97,26 @@ export async function askImageQuestion(question, file) {
 
   return readResponse(response, "Unable to analyse document image");
 }
+export async function generateSummary(userId, documentId) {
+  const response = await fetch(`${API_URL}/summary`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      user_id: Number(userId),
+      document_id: Number(documentId)
+    })
+  });
+  return readResponse(response, "Unable to generate summary");
+}
+
+export async function generateQuiz(userId, documentId) {
+  const response = await fetch(`${API_URL}/generate-quiz`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      user_id: Number(userId),
+      document_id: Number(documentId)
+    })
+  });
+  return readResponse(response, "Unable to generate quiz");
+}
