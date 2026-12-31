@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import {
+  import {
   loginUser,
   registerUser,
   uploadDocument,
@@ -8,7 +9,9 @@ import {
   askQuestion,
   sendChatMessage,
   sendImageChat,
-  askImageQuestion
+  askImageQuestion,
+  generateSummary,
+  generateQuiz
 } from "./api";
 import "./App.css";
 
